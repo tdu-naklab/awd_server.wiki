@@ -1,17 +1,17 @@
 ユーザ関連API
 
-## POST /users
-### Description
+# POST /users
+## Description
 ユーザ新規作成
 
-### Parameters
+## Parameters
 |Name|Required|Description|Example|
 |----|--------|-----------|-------|
 |barcode|required|バーコード番号(整数8桁)|01234565|
 |name|required|ユーザ名(<64文字)|"sample_name"|
 |machine_name|optional|機体名(<64文字)|"sample_machine"|
 
-### Example Request
+## Example Request
 ```
 $ curl http://localhost:3000/users \
 -X POST \
@@ -19,7 +19,7 @@ $ curl http://localhost:3000/users \
 -d '{"barcode":"01234565", "name":"sample_name", "machine_name":"sample_machine"}'
 ```
 
-### Example Response
+## Example Response
 ```
 {
     "id": 1,
@@ -30,17 +30,19 @@ $ curl http://localhost:3000/users \
     "updated": "2019-07-30T13:31:11.000Z"
 }
 ```
-## GET /users
-### Description
+# GET /users
+## Description
 ユーザ一覧取得
 
-### Parameters
+## Parameters
 None
-### Example Request
+
+## Example Request
 ```
 GET http://localhost:3000/users
 ```
-### Example Response
+
+## Example Response
 ```
 [
 {
@@ -62,21 +64,21 @@ GET http://localhost:3000/users
 ],
 ```
 
-
-## GET /users/:id
-### Description
+# GET /users/:id
+## Description
 ユーザ情報取得
 
 ### Parameters
 |Name|Required|Description|Example|
 |----|--------|-----------|-------|
 |id|required|ユーザID|1|
-### Example Request
+
+## Example Request
 ```
 GET http://localhost:3000/users/1
 ```
 
-### Example Response
+## Example Response
 ```
 {
     "id": 1,
@@ -88,9 +90,8 @@ GET http://localhost:3000/users/1
 }
 ```
 
-
-## PUT /users/:id
-### Description
+# PUT /users/:id
+## Description
 ユーザ情報更新
 
 ### Parameters
@@ -100,7 +101,7 @@ GET http://localhost:3000/users/1
 |name|required|ユーザ名(<64文字)|"updated_name"|
 |machine_name|optional|機体名(<64文字)|"updated_machine"|
 
-### Example Request
+## Example Request
 ```
 $ curl http://localhost:3000/users/1 \
 -X PUT \
@@ -108,7 +109,7 @@ $ curl http://localhost:3000/users/1 \
 -d '{"barcode":"01234565", "name":"updated_name", "machine_name":"updated_machine"}'
 ```
 
-### Example Response
+## Example Response
 ```
 {
     "id": 1,
